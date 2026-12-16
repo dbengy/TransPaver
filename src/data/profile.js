@@ -16,12 +16,12 @@ export const profile = {
 
   role: 'MPhil Student, Transport Systems',
   institution: 'Transport Research and Education Centre (TREC), KNUST',
-  location: 'Ghana',
+  location: 'KNUST, Ghana',
 
   // Short bio shown in the hero. Keep it factual: edit freely.
   bio: [
-    'I am a Civil Engineering researcher pursuing an MPhil in Transport Systems at the Transport Research and Education Centre (TREC), Kwame Nkrumah University of Science and Technology (KNUST).',
-    'My thesis characterises heavy metals in Ghanaian bivalve shell ash and examines their leachability in cold mix asphalt mixtures, work that sits at the meeting point of pavement engineering and environmental safety.',
+    'I am a Civil Engineering researcher pursuing an MPhil in Transport Systems at the Transport Research and Education Centre,Kumasi (TRECK), Kwame Nkrumah University of Science and Technology (KNUST).',
+    'My thesis characterises heavy metals in Ghanaian bivalve shell ash and examines their leachability in cold mix asphalt mixtures.',
     'I am keen to collaborate on research in sustainable infrastructure and road safety, and to pursue further doctoral study.',
   ],
 
@@ -29,8 +29,7 @@ export const profile = {
     'Pavement Engineering',
     'Transport Systems',
     'Sustainable Infrastructure',
-    'Road Safety',
-    'Research',
+ 
   ],
 
   // --- Files (put them in /public, see README) ---------------------
@@ -42,8 +41,8 @@ export const profile = {
   cv: asset('cv/Benjamin-Dagbey-CV.pdf'),
 
   // --- Contact -------------------------------------------------------
-  email: 'your.name@example.com', // TODO: replace with your professional email
-  linkedin: 'https://www.linkedin.com/in/your-profile', // TODO: replace with your LinkedIn URL
+  email: 'benjamindagbey71@gmai.com', 
+  linkedin: 'https://www.linkedin.com/in/bdagbey', 
   github: 'https://github.com/dbengy',
 
   /**
