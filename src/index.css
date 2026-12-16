@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * ---------------------------------------------------------------
+ *  COLOUR TOKENS  (RGB triplets so Tailwind opacity modifiers work)
+ *  Light palette follows the brief:
+ *    navy #10243A · slate #334E68 · off-white #F8FAFC
+ *    charcoal #1F2937 · muted teal #2A9D8F · white #FFFFFF
+ *  `accent-strong` is a darker teal used only where teal appears as
+ *  small text on white, so it still meets WCAG AA contrast (≥ 4.5:1).
+ * ---------------------------------------------------------------
+ */
+:root {
+  --c-bg: 248 250 252; /* #F8FAFC */
+  --c-surface: 255 255 255; /* #FFFFFF */
+  --c-ink: 31 41 55; /* #1F2937 */
+  --c-muted: 82 96 112; /* secondary text, ≥ 6:1 on bg */
+  --c-line: 226 232 240;
+  --c-navy: 16 36 58; /* #10243A */
+  --c-slate: 51 78 104; /* #334E68 */
+  --c-accent: 42 157 143; /* #2A9D8F */
+  --c-accent-strong: 29 120 109; /* #1D786D */
+  --c-on-navy: 248 250 252;
+}
+
+.dark {
+  --c-bg: 9 22 36; /* deeper than navy so cards can sit on it */
+  --c-surface: 16 36 58; /* #10243A */
+  --c-ink: 229 234 240;
+  --c-muted: 159 179 200;
+  --c-line: 38 62 88;
+  --c-navy: 229 234 240; /* "navy" text/borders flip to light */
+  --c-slate: 159 179 200;
+  --c-accent: 52 176 161;
+  --c-accent-strong: 72 196 181;
+  --c-on-navy: 9 22 36;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight text-navy;
+  }
+  /* Offset anchored sections so the sticky navbar never covers headings */
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+  ::selection {
+    background: rgb(var(--c-accent) / 0.25);
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-accent-strong;
+  }
+  .section-pad {
+    @apply py-20 sm:py-28;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition duration-200 active:scale-[0.98];
+  }
+  .btn-primary {
+    /* navy fill / off-white text in light mode; inverts in dark mode */
+    @apply btn bg-navy text-on-navy shadow-card hover:-translate-y-0.5 hover:shadow-lift;
+  }
+  .btn-secondary {
+    @apply btn border border-line bg-surface text-navy hover:-translate-y-0.5 hover:border-accent hover:text-accent-strong;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-surface shadow-card;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-line bg-bg px-4 py-3 text-sm text-ink placeholder:text-muted/70 transition focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30;
+  }
+  .input[aria-invalid='true'] {
+    @apply border-red-500 focus:border-red-500 focus:ring-red-500/25;
+  }
+}
+
+/* Subtle engineering-grid texture used behind the hero and project visuals */
+.grid-texture {
+  background-image: linear-gradient(rgb(var(--c-navy) / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--c-navy) / 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 70% 30%, black 20%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse at 70% 30%, black 20%, transparent 72%);
+}
