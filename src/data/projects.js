@@ -59,7 +59,7 @@ export const projects = [
   tools: ['AutoCAD Civil 3D', 'Road Alignment Design', 'Corridor Modelling', 'Surface Modelling'],
   contribution: 'Application of civil engineering design principles in road alignment development, profile design and 3D road modelling.',
   status: 'Design Project',
-  image: '/images/geometric_deaign.png',
+  image: '/images/geometric_deaign .png',
   github: null,
   placeholder: true,
 },
