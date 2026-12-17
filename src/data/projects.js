@@ -59,7 +59,7 @@ export const projects = [
     tools: ['Asphalt', 'Mix design', 'Materials testing'],
     contribution: 'Describe your specific role here.',
     status: 'Add status',
-    image: null,
+    image: '/images/TensorFlow for Pavement.png',
     github: null,
     placeholder: true,
   },
