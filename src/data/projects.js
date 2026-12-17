@@ -49,13 +49,13 @@ export const projects = [
     github: null,
   },
   {
-    id: 'pavement-materials',
-    title: 'Asphalt and Pavement Materials Study',
-    category: 'Pavement & Materials',
+    id: 'Deep learning',
+    title: 'TensorFlow for Pavement Engineering',
+    category: 'Pavement Perfomance Prediction',
     summary:
-      'A study area on how alternative materials and mix designs influence the behaviour of asphalt pavements.',
+      'Leverage on how machine learning techniques can be deployed in pavement engineering.',
     details:
-      'Replace this text with a description of a pavement or asphalt project you have worked on: the question, the materials, the testing approach and what you learned.',
+      'The futute of Pavement is here',
     tools: ['Asphalt', 'Mix design', 'Materials testing'],
     contribution: 'Describe your specific role here.',
     status: 'Add status',
