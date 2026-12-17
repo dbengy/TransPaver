@@ -45,7 +45,7 @@ export const projects = [
     tools: ['Shell ash', 'Cold mix asphalt', 'Heavy metals', 'Leaching'],
     contribution: 'Principal researcher (MPhil thesis, TRECK, KNUST).',
     status: 'In progress',
-    image: null,
+    image: '/images/bivalve research.png',
     github: null,
   },
   {
