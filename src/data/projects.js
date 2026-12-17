@@ -71,7 +71,7 @@ export const projects = [
     tools: ['Sensor fusion', 'Inertial sensing', 'Python'],
     contribution: 'Our response was TRUST. We developed a sensor-fusion-based positioning integrity framework that integrates GNSS monitoring with inertial and heading information, alongside alternative movement estimation through dead reckoning. The system is designed to identify positioning inconsistencies, assess positioning reliability and alert operators when GNSS-derived positions become unreliable.',
     status: 'Complete and received Diploma of Winner Award',
-    image: '/images/Trust dashboard.png',
+    image: '/images/Award.jpeg',
     github: null, // e.g. 'https://github.com/dbengy/your-repo'
     placeholder: true,
   },
