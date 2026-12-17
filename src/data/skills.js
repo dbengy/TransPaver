@@ -28,22 +28,7 @@ export const skillCategories = [
     icon: 'Ruler',
     skills: [
       { name: 'Pavement materials & asphalt mix design', level: 3 },
-      { name: 'Cold mix asphalt', level: 3 },
       { name: 'Laboratory materials testing', level: 3 },
-      { name: 'Transport & road safety fundamentals', level: 2 },
-      { name: 'Sustainable construction materials', level: 3 },
-    ],
-  },
-  {
-    id: 'research',
-    title: 'Research & Data Analysis',
-    icon: 'FlaskConical',
-    skills: [
-      { name: 'Experimental design', level: 3 },
-      { name: 'Environmental leaching studies', level: 3 },
-      { name: 'Statistical analysis', level: 2 },
-      { name: 'Literature review & synthesis', level: 3 },
-      { name: 'Academic writing', level: 3 },
     ],
   },
   {
@@ -51,11 +36,9 @@ export const skillCategories = [
     title: 'Programming & Digital Tools',
     icon: 'Code2',
     skills: [
-      { name: 'Python (data analysis)', level: 2 },
-      { name: 'Microsoft Excel', level: 3 },
-      { name: 'Data visualisation', level: 2 },
-      { name: 'Git & GitHub', level: 2 },
-      { name: 'Web development (React)', level: 1 },
+      { name: 'Python (Machine Learning)', level: 3 },
+      { name: 'Civil 3D', level: 3 },
+      { name: 'ArcGIS', level: 2 },
     ],
   },
   {
