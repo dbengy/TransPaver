@@ -13,7 +13,7 @@ import react from '@vitejs/plugin-react'
  * Using a user site (repo named <user>.github.io) or a custom domain?
  * Set the base to "/".
  */
-const base = process.env.VITE_BASE || '/TransPaver/'
+const base = process.env.VITE_BASE || '/benjamin-portfolio/'
 
 export default defineConfig({
   base,
