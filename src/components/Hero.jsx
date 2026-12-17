@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight, Download, GraduationCap, MapPin } from 'lucide-react'
+import TypeWriter from './TypeWriter.jsx'
 import { profile } from '../data/profile.js'
 
 /**
@@ -77,6 +78,14 @@ export default function Hero() {
             className="mt-5 max-w-xl font-display text-xl leading-snug text-slate sm:text-2xl"
           >
             {profile.headline}
+          </motion.p>
+
+          {/* Typewriter line: cycles through the interests listed in src/data/profile.js */}
+          <motion.p variants={item} className="mt-5 flex min-h-[1.75rem] flex-wrap items-center gap-x-2 text-lg">
+            <span className="text-muted">Focused on</span>
+            <span className="font-medium text-accent-strong">
+              <TypeWriter words={profile.interests} />
+            </span>
           </motion.p>
 
           <motion.div variants={item} className="mt-6 space-y-4 text-[15px] leading-relaxed text-muted">
