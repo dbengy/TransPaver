@@ -20,14 +20,36 @@ export default {
         accent: 'rgb(var(--c-accent) / <alpha-value>)',
         'accent-strong': 'rgb(var(--c-accent-strong) / <alpha-value>)',
         'on-navy': 'rgb(var(--c-on-navy) / <alpha-value>)',
+        primary: 'rgb(var(--c-primary) / <alpha-value>)',
+        'on-primary': 'rgb(var(--c-on-primary) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         display: ['Newsreader', 'Georgia', 'serif'],
       },
       boxShadow: {
-        card: '0 1px 2px rgb(16 36 58 / 0.04), 0 8px 24px -12px rgb(16 36 58 / 0.12)',
-        lift: '0 2px 4px rgb(16 36 58 / 0.05), 0 24px 40px -20px rgb(16 36 58 / 0.28)',
+        card: '0 1px 2px rgb(17 17 19 / 0.04), 0 8px 24px -12px rgb(17 17 19 / 0.12)',
+        lift: '0 2px 4px rgb(17 17 19 / 0.05), 0 24px 40px -20px rgb(17 17 19 / 0.28)',
+      },
+      /* Gentle, transform-only animations (cheap for the browser) */
+      keyframes: {
+        float: {
+          '0%, 100%': { transform: 'translate3d(0, 0, 0)' },
+          '50%': { transform: 'translate3d(0, -22px, 0)' },
+        },
+        drift: {
+          '0%, 100%': { transform: 'translate3d(0, 0, 0) scale(1)' },
+          '50%': { transform: 'translate3d(16px, -18px, 0) scale(1.06)' },
+        },
+        marquee: {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
+      },
+      animation: {
+        float: 'float 7s ease-in-out infinite',
+        drift: 'drift 11s ease-in-out infinite',
+        marquee: 'marquee 34s linear infinite',
       },
     },
   },
