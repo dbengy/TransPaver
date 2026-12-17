@@ -15,7 +15,7 @@ export const profile = {
   headline: 'Civil Engineering researcher advancing sustainable pavement materials and transport systems',
 
   role: 'MPhil Student, Transport Systems',
-  institution: 'Transport Research and Education Centre (TREC), KNUST',
+  institution: 'Transport Research and Education Centre Kumasi (TRECK), KNUST',
   location: 'KNUST, Ghana',
 
   // Short bio shown in the hero. Keep it factual: edit freely.
