@@ -12,7 +12,7 @@ function Portrait() {
   const [failed, setFailed] = useState(false)
 
   return (
-    <div className="relative mx-auto w-64 sm:w-72 lg:w-80">
+    <div className="relative mx-auto w-72 sm:w-80 lg:w-[26rem]">
       {/* solid yellow block behind the photo */}
       <div className="absolute -bottom-4 -right-4 h-full w-full rounded-[2rem] bg-accent" aria-hidden="true" />
       <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-line bg-surface shadow-lift">
