@@ -37,7 +37,7 @@ export const skillCategories = [
     icon: 'Code2',
     skills: [
       { name: 'Python (Machine Learning)', level: 3 },
-      { name: 'Civil 3D', level: 3 },
+      { name: 'Autocad Civil 3D', level: 3 },
       { name: 'ArcGIS', level: 2 },
     ],
   },
