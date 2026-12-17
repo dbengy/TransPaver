@@ -104,6 +104,22 @@
   }
 }
 
+/* Blinking cursor for the hero typewriter line */
+.typewriter-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  background: rgb(var(--c-accent));
+  animation: cursor-blink 1s steps(1) infinite;
+}
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 /* Subtle engineering-grid texture used behind the hero and project visuals */
 .grid-texture {
   background-image: linear-gradient(rgb(var(--c-navy) / 0.05) 1px, transparent 1px),
