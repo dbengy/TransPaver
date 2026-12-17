@@ -43,7 +43,7 @@ export const projects = [
     details:
       'This research examines whether bivalve shell ash, a locally available waste material, can be used responsibly in cold mix asphalt. It combines characterisation of the ash with leaching assessment of the resulting mixtures, so that material performance and environmental safety are considered together. Add methods, findings and publications here as they become available.',
     tools: ['Shell ash', 'Cold mix asphalt', 'Heavy metals', 'Leaching'],
-    contribution: 'Principal researcher (MPhil thesis, TREC, KNUST).',
+    contribution: 'Principal researcher (MPhil thesis, TRECK, KNUST).',
     status: 'In progress',
     image: null,
     github: null,
