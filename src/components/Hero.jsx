@@ -1,23 +1,20 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowRight, Download, GraduationCap, MapPin } from 'lucide-react'
-import TypeWriter from './TypeWriter.jsx'
+import { ArrowRight, Download, GraduationCap, MapPin, Route } from 'lucide-react'
 import { profile } from '../data/profile.js'
 
 /**
  * Profile photo with a graceful fallback: if public/images/profile.jpg does
  * not exist yet, a monogram placeholder is shown instead of a broken image.
+ * Two small floating badges add life around it.
  */
 function Portrait() {
   const [failed, setFailed] = useState(false)
 
   return (
     <div className="relative mx-auto w-64 sm:w-72 lg:w-80">
-      {/* offset frame */}
-      <div
-        className="absolute -bottom-3 -right-3 h-full w-full rounded-[2rem] border border-accent/60"
-        aria-hidden="true"
-      />
+      {/* solid yellow block behind the photo */}
+      <div className="absolute -bottom-4 -right-4 h-full w-full rounded-[2rem] bg-accent" aria-hidden="true" />
       <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-line bg-surface shadow-lift">
         {failed ? (
           <div
@@ -40,6 +37,22 @@ function Portrait() {
           />
         )}
       </div>
+
+      {/* Floating badges (decorative) */}
+      <span
+        className="card absolute -left-5 top-10 hidden animate-float items-center gap-2 px-3 py-2 text-xs font-medium text-navy sm:flex"
+        aria-hidden="true"
+      >
+        <GraduationCap className="h-4 w-4 text-accent-strong" />
+        MPhil · KNUST
+      </span>
+      <span
+        className="card absolute -left-8 bottom-16 hidden animate-drift items-center gap-2 px-3 py-2 text-xs font-medium text-navy sm:flex"
+        aria-hidden="true"
+      >
+        <Route className="h-4 w-4 text-accent-strong" />
+        Transport Systems
+      </span>
     </div>
   )
 }
@@ -55,37 +68,31 @@ export default function Hero() {
   }
 
   return (
-    <section id="about" className="relative overflow-hidden pt-28 sm:pt-32" aria-labelledby="hero-title">
+    <section id="about" className="relative overflow-hidden pt-16 sm:pt-24" aria-labelledby="hero-title">
+      <div className="hero-glow pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="grid-texture pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <div className="container-page relative grid items-center gap-14 pb-20 sm:pb-28 lg:grid-cols-[1.25fr_0.75fr] lg:gap-10">
-        <motion.div variants={container} initial="hidden" animate="show">
+      <div className="container-page grid items-center gap-14 pb-20 sm:pb-28 lg:grid-cols-[1.25fr_0.75fr] lg:gap-12">
+        {/* Text sits in a frosted panel, not on the bare background */}
+        <motion.div variants={container} initial="hidden" animate="show" className="panel p-6 sm:p-10">
           <motion.p variants={item} className="eyebrow flex items-center gap-2">
             <GraduationCap className="h-4 w-4" aria-hidden="true" />
             {profile.role}
           </motion.p>
 
-          <motion.h1
+          <motion.h2
             id="hero-title"
             variants={item}
             className="mt-5 text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-6xl"
           >
             {profile.name}
-          </motion.h1>
+          </motion.h2>
 
           <motion.p
             variants={item}
             className="mt-5 max-w-xl font-display text-xl leading-snug text-slate sm:text-2xl"
           >
             {profile.headline}
-          </motion.p>
-
-          {/* Typewriter line: cycles through the interests listed in src/data/profile.js */}
-          <motion.p variants={item} className="mt-5 flex min-h-[1.75rem] flex-wrap items-center gap-x-2 text-lg">
-            <span className="text-muted">Focused on</span>
-            <span className="font-medium text-accent-strong">
-              <TypeWriter words={profile.interests} />
-            </span>
           </motion.p>
 
           <motion.div variants={item} className="mt-6 space-y-4 text-[15px] leading-relaxed text-muted">
@@ -100,7 +107,7 @@ export default function Hero() {
             {profile.interests.map((interest) => (
               <li
                 key={interest}
-                className="rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-medium text-slate"
+                className="rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-medium text-slate transition hover:-translate-y-0.5 hover:border-accent"
               >
                 {interest}
               </li>
@@ -125,9 +132,9 @@ export default function Hero() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 0, y: 24, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
         >
           <Portrait />
         </motion.div>

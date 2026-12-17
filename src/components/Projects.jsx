@@ -22,7 +22,16 @@ export default function Projects() {
   const close = useCallback(() => setSelected(null), [])
 
   return (
-    <section id="projects" className="section-pad" aria-labelledby="projects-title">
+    <section id="projects" className="section-pad relative overflow-hidden" aria-labelledby="projects-title">
+      {/* Wavy edge: continues the black Skills band above into this section */}
+      <svg
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-16 w-full text-[#0B0B0C]"
+        viewBox="0 0 1440 64"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path d="M0 0H1440V28C1180 72 1000 8 720 34 460 58 220 62 0 24Z" fill="currentColor" />
+      </svg>
       <div className="container-page">
         <SectionHeading eyebrow="Projects" title={<span id="projects-title">Research and engineering work</span>}>
           A selection of research areas and projects. Filter by topic, or open a card for details.
@@ -41,7 +50,7 @@ export default function Projects() {
                   onClick={() => setFilter(category)}
                   className={`relative rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
                     isActive
-                      ? 'border-navy bg-navy text-on-navy'
+                      ? 'border-primary bg-primary text-on-primary'
                       : 'border-line bg-surface text-slate hover:border-accent hover:text-accent-strong'
                   }`}
                 >
@@ -59,8 +68,8 @@ export default function Projects() {
 
         <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
-            {visible.map((project) => (
-              <ProjectCard key={project.id} project={project} onOpen={setSelected} />
+            {visible.map((project, index) => (
+              <ProjectCard key={project.id} project={project} index={index} onOpen={setSelected} />
             ))}
           </AnimatePresence>
         </motion.div>

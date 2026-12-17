@@ -31,7 +31,9 @@ function LevelMeter({ level }) {
 
 export default function Skills() {
   return (
-    <section id="skills" className="section-pad border-y border-line bg-surface/50" aria-labelledby="skills-title">
+    // `dark` on the section re-themes it to black, giving the page some rhythm
+    <section id="skills" className="dark section-pad relative overflow-hidden bg-bg" aria-labelledby="skills-title">
+      <div className="grid-texture pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="container-page">
         <SectionHeading eyebrow="Skills" title={<span id="skills-title">Technical and professional competencies</span>}>
           Grouped by area. The indicator shows working familiarity, from familiar to advanced, rather than a score.
@@ -41,8 +43,8 @@ export default function Skills() {
           {skillCategories.map((category, i) => {
             const Icon = ICONS[category.icon] ?? Ruler
             return (
-              <Reveal key={category.id} delay={(i % 2) * 0.08}>
-                <article className="card h-full p-6 sm:p-7">
+              <Reveal key={category.id} x={i % 2 ? 48 : -48} y={0} delay={(i % 2) * 0.08}>
+                <article className="card h-full p-6 transition duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-lift sm:p-7">
                   <header className="mb-5 flex items-center gap-3">
                     <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/12 text-accent-strong">
                       <Icon className="h-5 w-5" aria-hidden="true" />

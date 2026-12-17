@@ -12,7 +12,7 @@ export default function Loader() {
       aria-hidden="true"
     >
       <motion.span
-        className="flex h-14 w-14 items-center justify-center rounded-xl bg-navy font-display text-xl font-semibold text-on-navy"
+        className="flex h-14 w-14 items-center justify-center rounded-xl bg-primary font-display text-xl font-semibold text-on-primary"
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.4 }}

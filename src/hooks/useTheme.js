@@ -15,7 +15,7 @@ export function useTheme() {
     document.documentElement.classList.toggle('dark', theme === 'dark')
     // Keep the mobile browser UI colour in step with the theme
     const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#091624' : '#10243A')
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B0B0C' : '#111113')
     try {
       localStorage.setItem('theme', theme)
     } catch {

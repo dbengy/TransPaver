@@ -106,7 +106,11 @@ export default function Contact() {
   ]
 
   return (
-    <section id="contact" className="section-pad border-t border-line bg-surface/50" aria-labelledby="contact-title">
+    <section
+      id="contact"
+      className="section-pad relative overflow-hidden bg-gradient-to-b from-bg to-accent/15"
+      aria-labelledby="contact-title"
+    >
       <div className="container-page">
         <SectionHeading eyebrow="Contact" title={<span id="contact-title">Let’s talk research and collaboration</span>}>
           I welcome messages from researchers, academics, recruiters and industry professionals.

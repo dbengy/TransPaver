@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, MotionConfig } from 'framer-motion'
 import Navbar, { NAV_ITEMS } from './components/Navbar.jsx'
+import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
 import Skills from './components/Skills.jsx'
 import Projects from './components/Projects.jsx'
@@ -8,6 +9,8 @@ import Contact from './components/Contact.jsx'
 import Footer from './components/Footer.jsx'
 import BackToTop from './components/BackToTop.jsx'
 import Loader from './components/Loader.jsx'
+import Marquee from './components/Marquee.jsx'
+import ScrollProgress from './components/ScrollProgress.jsx'
 import { useTheme } from './hooks/useTheme.js'
 import { useActiveSection } from './hooks/useActiveSection.js'
 
@@ -32,15 +35,18 @@ export default function App() {
 
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2 focus:text-on-navy"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-on-primary"
       >
         Skip to content
       </a>
 
+      <ScrollProgress />
       <Navbar active={active} theme={theme} onToggleTheme={toggle} />
 
       <main id="main">
+        <Header />
         <Hero />
+        <Marquee />
         <Skills />
         <Projects />
         <Contact />

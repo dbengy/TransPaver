@@ -5,6 +5,7 @@ import ThemeToggle from './ThemeToggle.jsx'
 import { profile } from '../data/profile.js'
 
 export const NAV_ITEMS = [
+  { id: 'home', label: 'Home' },
   { id: 'about', label: 'About Me' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
@@ -15,6 +16,8 @@ export const NAV_ITEMS = [
 export default function Navbar({ active, theme, onToggleTheme }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  // At the very top of the page the navbar floats over the dark header, so text turns white
+  const light = !scrolled && !open
 
   // Add a hairline border + blur once the page has scrolled
   useEffect(() => {
@@ -41,20 +44,22 @@ export default function Navbar({ active, theme, onToggleTheme }) {
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
         scrolled || open
-          ? 'border-b border-line bg-bg/85 backdrop-blur-md'
+          ? 'border-b border-line bg-bg/95 backdrop-blur-md'
           : 'border-b border-transparent bg-transparent'
       }`}
     >
       <nav className="container-page flex h-16 items-center justify-between" aria-label="Primary">
         <a
-          href="#about"
+          href="#home"
           className="group flex items-center gap-3"
           aria-label={`${profile.name}, back to top`}
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy font-display text-sm font-semibold text-on-navy">
+          <span className={`flex h-9 w-9 items-center justify-center rounded-lg font-display text-sm font-semibold ${
+              light ? 'bg-accent text-[#111113]' : 'bg-primary text-on-primary'
+            }`}>
             {profile.initials}
           </span>
-          <span className="hidden font-display text-lg font-semibold text-navy sm:block">
+          <span className={`hidden font-display text-lg font-semibold sm:block ${light ? 'text-white' : 'text-navy'}`}>
             {profile.name}
           </span>
         </a>
@@ -69,7 +74,13 @@ export default function Navbar({ active, theme, onToggleTheme }) {
                   href={`#${item.id}`}
                   aria-current={isActive ? 'true' : undefined}
                   className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                    isActive ? 'text-navy' : 'text-muted hover:text-navy'
+                    isActive
+                      ? light
+                        ? 'text-white'
+                        : 'text-navy'
+                      : light
+                        ? 'text-white/80 hover:text-white'
+                        : 'text-muted hover:text-navy'
                   }`}
                 >
                   {item.label}
@@ -87,10 +98,12 @@ export default function Navbar({ active, theme, onToggleTheme }) {
         </ul>
 
         <div className="flex items-center gap-2">
-          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} onHero={light} />
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-navy md:hidden"
+            className={`inline-flex h-10 w-10 items-center justify-center rounded-full border md:hidden ${
+              light ? 'border-white/30 bg-white/10 text-white' : 'border-line bg-surface text-navy'
+            }`}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls="mobile-menu"

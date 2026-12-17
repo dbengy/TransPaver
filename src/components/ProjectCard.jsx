@@ -3,14 +3,14 @@ import { ArrowUpRight } from 'lucide-react'
 import ProjectVisual from './ProjectVisual.jsx'
 import { GithubIcon } from './BrandIcons.jsx'
 
-export default function ProjectCard({ project, onOpen }) {
+export default function ProjectCard({ project, onOpen, index = 0 }) {
   return (
     <motion.article
       layout
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.97 }}
-      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.45, delay: (index % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
       className="card group flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-lift"
     >
       {/* Visual */}
