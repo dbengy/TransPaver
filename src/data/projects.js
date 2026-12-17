@@ -48,21 +48,21 @@ export const projects = [
     image: '/images/bivalve research.png',
     github: null,
   },
-  {
-    id: 'Deep learning',
-    title: 'TensorFlow for Pavement Engineering',
-    category: 'Pavement Perfomance Prediction',
-    summary:
-      'Leverage on how machine learning techniques can be deployed in pavement engineering.',
-    details:
-      'The futute of Pavement is here',
-    tools: ['Asphalt', 'Mix design', 'Materials testing'],
-    contribution: 'Describe your specific role here.',
-    status: 'Add status',
-    image: '/images/TensorFlow for Pavement.png',
-    github: null,
-    placeholder: true,
-  },
+{
+  id: 'Geometric Design',
+  title: 'Road Geometric Design Using AutoCAD Civil 3D',
+  category: 'Transportation and Highway Engineering',
+  summary:
+    'Application of AutoCAD Civil 3D in the geometric design and modelling of road infrastructure, incorporating horizontal and vertical alignments, corridor modelling, cross-sections and terrain analysis.',
+  details:
+    'This project explores the use of AutoCAD Civil 3D for developing road geometric designs that promote safety, operational efficiency and engineering functionality. It involves terrain modelling, road alignment design, profile development, corridor modelling and the generation of detailed engineering drawings.',
+  tools: ['AutoCAD Civil 3D', 'Road Alignment Design', 'Corridor Modelling', 'Surface Modelling'],
+  contribution: 'Application of civil engineering design principles in road alignment development, profile design and 3D road modelling.',
+  status: 'Design Project',
+  image: '/images/geometric_deaign.png',
+  github: null,
+  placeholder: true,
+},
   {
     id: 'TRUST-Transport Resilient Unified Sensor Technology',
     title: 'GPS-Independent Navigation and Sensor Fusion',
