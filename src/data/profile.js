@@ -35,7 +35,7 @@ export const profile = {
   // --- Files (put them in /public, see README) ---------------------
   // Profile photo: save your picture as  public/images/profile.jpg
   // If the file is missing, a monogram is shown instead.
-  photo: asset('images/profile.jpeg'),
+  photo: asset('/images/profile.jpg'),
   // CV: replace  public/cv/Benjamin-Dagbey-CV.pdf  with your real CV
   // (keep the same file name, or change it here).
   cv: asset('cv/Benjamin-Dagbey-CV.pdf'),
