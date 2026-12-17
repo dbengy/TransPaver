@@ -52,7 +52,7 @@ export default function ProjectCard({ project, onOpen, index = 0 }) {
           <button
             type="button"
             onClick={() => onOpen(project)}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-strong transition-all hover:gap-2.5"
+            className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary transition hover:gap-3 hover:opacity-90"
             aria-label={`View details: ${project.title}`}
           >
             View details

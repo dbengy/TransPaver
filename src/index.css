@@ -5,41 +5,43 @@
 /*
  * ---------------------------------------------------------------
  *  COLOUR TOKENS  (RGB triplets so Tailwind opacity modifiers work)
- *  Palette: black + yellow on warm off-white.
- *    black   #111113   yellow  #FFC400   off-white #FAFAF7
- *  Yellow is used for fills, highlights and accents. For small TEXT on
- *  light backgrounds `accent-strong` (a deep gold) is used instead, so
- *  it still meets WCAG AA contrast. Change the whole look here.
+ *  Palette: deep navy + burnt orange on white.
+ *    navy #0C2340   orange #E87722   soft grey-blue #F3F6FA
+ *  Orange is used for fills and accents. For small TEXT on light
+ *  backgrounds `accent-strong` (a deeper orange) is used so it still
+ *  meets WCAG AA contrast. Change the whole look here.
  * ---------------------------------------------------------------
  */
 :root {
-  --c-bg: 250 250 247; /* #FAFAF7 */
+  --c-bg: 255 255 255;
+  --c-soft: 243 246 250; /* alternate section background */
   --c-surface: 255 255 255;
-  --c-ink: 24 24 27; /* body text */
-  --c-muted: 82 82 91; /* secondary text */
-  --c-line: 228 228 222;
-  --c-navy: 17 17 19; /* headings / strong text (black) */
-  --c-slate: 63 63 70;
-  --c-accent: 255 196 0; /* yellow #FFC400 */
-  --c-accent-strong: 133 96 0; /* deep gold for small text on light */
-  --c-on-navy: 250 250 247;
-  --c-primary: 17 17 19; /* filled buttons: black… */
-  --c-on-primary: 255 196 0; /* …with yellow text */
+  --c-ink: 31 41 55; /* body text */
+  --c-muted: 82 96 115; /* secondary text */
+  --c-line: 221 227 236;
+  --c-navy: 12 35 64; /* headings / strong text */
+  --c-slate: 51 72 99;
+  --c-accent: 232 119 34; /* orange #E87722 */
+  --c-accent-strong: 184 70 14; /* deeper orange for small text on light */
+  --c-on-navy: 255 255 255;
+  --c-primary: 12 35 64; /* filled buttons: navy… */
+  --c-on-primary: 255 255 255; /* …with white text */
 }
 
 .dark {
-  --c-bg: 11 11 12; /* #0B0B0C */
-  --c-surface: 22 22 24;
-  --c-ink: 237 237 240;
-  --c-muted: 161 161 170;
-  --c-line: 42 42 46;
-  --c-navy: 244 244 245; /* headings flip to near-white */
-  --c-slate: 190 190 198;
-  --c-accent: 255 196 0;
-  --c-accent-strong: 255 208 51; /* yellow reads well on black */
-  --c-on-navy: 11 11 12;
-  --c-primary: 255 196 0; /* filled buttons: yellow… */
-  --c-on-primary: 17 17 19; /* …with black text */
+  --c-bg: 9 26 48; /* #091A30 */
+  --c-soft: 13 36 66;
+  --c-surface: 14 38 68;
+  --c-ink: 232 238 245;
+  --c-muted: 160 177 197;
+  --c-line: 32 60 95;
+  --c-navy: 255 255 255; /* headings flip to white */
+  --c-slate: 196 208 224;
+  --c-accent: 232 119 34;
+  --c-accent-strong: 246 150 72; /* lighter orange reads well on navy */
+  --c-on-navy: 9 26 48;
+  --c-primary: 232 119 34; /* filled buttons: orange… */
+  --c-on-primary: 12 35 64; /* …with navy text */
 }
 
 @layer base {
@@ -78,7 +80,7 @@
     @apply relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
   .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.18em] text-navy;
+    @apply text-xs font-bold uppercase tracking-[0.2em] text-accent-strong;
   }
   /* small yellow marker bar before every section label */
   .eyebrow::before {
@@ -97,7 +99,7 @@
 
   /* Buttons */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition duration-200 active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold transition duration-200 active:scale-[0.98];
   }
   .btn-primary {
     /* navy fill / off-white text in light mode; inverts in dark mode */
@@ -155,30 +157,7 @@
   background: rgb(var(--c-surface) / 0.78);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  box-shadow: 0 1px 2px rgb(17 17 19 / 0.04), 0 18px 40px -22px rgb(17 17 19 / 0.3);
-}
-
-/* Soft yellow light behind the hero */
-.hero-glow {
-  background: radial-gradient(55% 50% at 82% 22%, rgb(255 196 0 / 0.26), transparent 70%),
-    radial-gradient(40% 40% at 6% 92%, rgb(255 196 0 / 0.14), transparent 70%);
-}
-
-/* Bubbles: glossy yellow, outlined ring, and translucent ink */
-.bubble {
-  border-radius: 9999px;
-  background: radial-gradient(circle at 30% 28%, rgb(255 255 255 / 0.85), rgb(255 196 0 / 0.55) 38%, rgb(255 196 0 / 0.18) 68%, rgb(255 196 0 / 0.06));
-  box-shadow: inset 0 0 0 1px rgb(255 196 0 / 0.35), 0 18px 40px -18px rgb(255 196 0 / 0.65);
-}
-.bubble-ring {
-  border-radius: 9999px;
-  border: 2px solid rgb(255 196 0 / 0.6);
-  background: radial-gradient(circle at 30% 28%, rgb(255 255 255 / 0.2), transparent 60%);
-}
-.bubble-ink {
-  border-radius: 9999px;
-  border: 1px solid rgb(var(--c-navy) / 0.16);
-  background: radial-gradient(circle at 30% 28%, rgb(var(--c-navy) / 0.2), rgb(var(--c-navy) / 0.04) 70%);
+  box-shadow: 0 1px 2px rgb(12 35 64 / 0.05), 0 18px 40px -22px rgb(12 35 64 / 0.3);
 }
 
 /* Respect "reduce motion": switch off every looping animation */

@@ -9,7 +9,7 @@ export default function Marquee() {
   const items = [...profile.interests, ...profile.interests]
   return (
     <div
-      className="relative z-10 overflow-hidden border-y-2 border-[#111113] bg-accent py-3 text-[#111113]"
+      className="relative z-10 overflow-hidden border-y-2 border-[#0C2340] bg-accent py-3 text-[#0C2340]"
       aria-hidden="true"
     >
       {/* Content is repeated twice so the -50% slide loops seamlessly */}
@@ -19,7 +19,7 @@ export default function Marquee() {
             {items.map((word, i) => (
               <span key={`${copy}-${i}`} className="flex items-center">
                 <span className="px-6 text-sm font-semibold uppercase tracking-[0.2em]">{word}</span>
-                <span className="h-2 w-2 rounded-full bg-[#111113]" />
+                <span className="h-2 w-2 rounded-full bg-[#0C2340]" />
               </span>
             ))}
           </div>

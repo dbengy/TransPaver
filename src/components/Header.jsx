@@ -39,7 +39,7 @@ export default function Header() {
     <section
       id="home"
       ref={ref}
-      className="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden bg-[#0B0B0C] text-white"
+      className="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden bg-[#091A30] text-white"
       aria-labelledby="header-title"
     >
       {/* Background picture (slightly oversized so the drift never shows an edge) */}
@@ -49,9 +49,9 @@ export default function Header() {
         aria-hidden="true"
       />
       {/* Darkening layers keep the text readable on any picture */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/50 via-black/15 to-black/70" aria-hidden="true" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#0C2340]/70 via-[#0C2340]/30 to-[#091A30]/90" aria-hidden="true" />
       <div
-        className="absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_50%_55%,rgb(0_0_0/0.38),transparent_75%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_50%_55%,rgb(9_26_48/0.4),transparent_75%)]"
         aria-hidden="true"
       />
 
@@ -83,7 +83,7 @@ export default function Header() {
           <motion.div variants={item} className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <a
               href="#projects"
-              className="btn bg-accent text-[#111113] shadow-lift hover:-translate-y-0.5 hover:brightness-105"
+              className="btn bg-accent text-[#0C2340] shadow-lift hover:-translate-y-0.5 hover:brightness-105"
             >
               View my projects
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -114,7 +114,7 @@ export default function Header() {
 
       {/* Road-marking stripe along the bottom edge */}
       <div
-        className="absolute inset-x-0 bottom-0 h-1.5 bg-[repeating-linear-gradient(90deg,#FFC400_0_56px,transparent_56px_96px)]"
+        className="absolute inset-x-0 bottom-0 h-1.5 bg-[repeating-linear-gradient(90deg,#E87722_0_56px,transparent_56px_96px)]"
         aria-hidden="true"
       />
     </section>

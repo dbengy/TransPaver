@@ -25,7 +25,7 @@ export default function Projects() {
     <section id="projects" className="section-pad relative overflow-hidden" aria-labelledby="projects-title">
       {/* Wavy edge: continues the black Skills band above into this section */}
       <svg
-        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-16 w-full text-[#0B0B0C]"
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-16 w-full text-[#091A30]"
         viewBox="0 0 1440 64"
         preserveAspectRatio="none"
         aria-hidden="true"

@@ -55,7 +55,7 @@ export default function Navbar({ active, theme, onToggleTheme }) {
           aria-label={`${profile.name}, back to top`}
         >
           <span className={`flex h-9 w-9 items-center justify-center rounded-lg font-display text-sm font-semibold ${
-              light ? 'bg-accent text-[#111113]' : 'bg-primary text-on-primary'
+              light ? 'bg-accent text-[#0C2340]' : 'bg-primary text-on-primary'
             }`}>
             {profile.initials}
           </span>
