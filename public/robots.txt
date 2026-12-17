@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dbengy.github.io/benjamin-portfolio/sitemap.xml
