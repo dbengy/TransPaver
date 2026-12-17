@@ -11,6 +11,7 @@ export default {
        */
       colors: {
         bg: 'rgb(var(--c-bg) / <alpha-value>)',
+        soft: 'rgb(var(--c-soft) / <alpha-value>)',
         surface: 'rgb(var(--c-surface) / <alpha-value>)',
         ink: 'rgb(var(--c-ink) / <alpha-value>)',
         muted: 'rgb(var(--c-muted) / <alpha-value>)',
@@ -24,12 +25,12 @@ export default {
         'on-primary': 'rgb(var(--c-on-primary) / <alpha-value>)',
       },
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        display: ['Newsreader', 'Georgia', 'serif'],
+        sans: ['Figtree', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['Figtree', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        card: '0 1px 2px rgb(17 17 19 / 0.04), 0 8px 24px -12px rgb(17 17 19 / 0.12)',
-        lift: '0 2px 4px rgb(17 17 19 / 0.05), 0 24px 40px -20px rgb(17 17 19 / 0.28)',
+        card: '0 1px 2px rgb(12 35 64 / 0.05), 0 8px 24px -12px rgb(12 35 64 / 0.16)',
+        lift: '0 2px 4px rgb(12 35 64 / 0.06), 0 24px 40px -20px rgb(12 35 64 / 0.32)',
       },
       /* Gentle, transform-only animations (cheap for the browser) */
       keyframes: {
