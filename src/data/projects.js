@@ -64,63 +64,18 @@ export const projects = [
     placeholder: true,
   },
   {
-    id: 'sustainable-infrastructure',
-    title: 'Sustainable Infrastructure Research',
-    category: 'Sustainable Infrastructure',
-    summary:
-      'Exploring waste-derived and locally sourced materials as lower-impact options for road infrastructure.',
-    details:
-      'Replace this text with the aims, approach and outcomes of a sustainability-focused infrastructure project.',
-    tools: ['Waste valorisation', 'Life-cycle thinking', 'Road materials'],
-    contribution: 'Describe your specific role here.',
-    status: 'Add status',
-    image: null,
-    github: null,
-    placeholder: true,
-  },
-  {
-    id: 'road-safety',
-    title: 'Transport Systems and Road Safety',
-    category: 'Transport & Safety',
-    summary:
-      'Analysis of road safety and transport system performance to support safer, better-planned mobility.',
-    details:
-      'Replace this text with the scope of a transport or road safety project: data used, methods applied and the question addressed.',
-    tools: ['Road safety', 'Crash data', 'Transport planning'],
-    contribution: 'Describe your specific role here.',
-    status: 'Add status',
-    image: null,
-    github: null,
-    placeholder: true,
-  },
-  {
-    id: 'gps-independent-navigation',
+    id: 'TRUST-Transport Resilient Unified Sensor Technology',
     title: 'GPS-Independent Navigation and Sensor Fusion',
     category: 'Navigation & Sensing',
     summary:
       'Technology exploration into estimating position and motion without relying on GPS, by combining multiple sensors.',
     details:
-      'Replace this text with a description of your navigation or sensor fusion work: sensors involved, the fusion approach, and the current stage. Link the repository below once it is public.',
+      'Modern transportation systems increasingly depend on Global Navigation Satellite Systems (GNSS) for positioning, navigation and monitoring. However, GNSS signals are vulnerable to disruptions, degradation, loss and spoofing, which can compromise the reliability of positioning information. Our challenge was to explore how transportation systems could maintain positioning reliability when GNSS signals could no longer be trusted. We developed a sensor-fusion-based positioning integrity framework that integrates GNSS monitoring with inertial and heading information, alongside alternative movement estimation through dead reckoning. The system is designed to identify positioning inconsistencies, assess positioning reliability and alert operators when GNSS-derived positions become unreliable.',
     tools: ['Sensor fusion', 'Inertial sensing', 'Python'],
     contribution: 'Describe your specific role here.',
     status: 'Add status',
     image: null,
     github: null, // e.g. 'https://github.com/dbengy/your-repo'
-    placeholder: true,
-  },
-  {
-    id: 'engineering-data-viz',
-    title: 'Engineering Data Analysis and Visualisation',
-    category: 'Data & Visualisation',
-    summary:
-      'Turning laboratory and field measurements into clear tables and charts that support engineering decisions.',
-    details:
-      'Replace this text with an example of data you have analysed and visualised, and the tools you used to do it.',
-    tools: ['Python', 'Excel', 'Charts'],
-    contribution: 'Describe your specific role here.',
-    status: 'Add status',
-    image: null,
-    github: null,
     placeholder: true,
   },
 ]
