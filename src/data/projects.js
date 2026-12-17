@@ -26,18 +26,15 @@
 export const CATEGORIES = [
   'All',
   'Pavement & Materials',
-  'Sustainable Infrastructure',
-  'Environmental Studies',
-  'Transport & Safety',
+  'Transportation and Highway Engineering',
   'Navigation & Sensing',
-  'Data & Visualisation',
 ]
 
 export const projects = [
   {
     id: 'shell-ash-cold-mix',
     title: 'Heavy Metals in Bivalve Shell Ash and Cold Mix Asphalt',
-    category: 'Environmental Studies',
+    category: 'Pavement & Materials',
     summary:
       'MPhil thesis characterising heavy metals in Ghanaian bivalve shell ash and assessing how readily they leach from cold mix asphalt mixtures.',
     details:
@@ -73,7 +70,7 @@ export const projects = [
       'Modern transportation systems increasingly depend on Global Navigation Satellite Systems (GNSS) for positioning, navigation and monitoring. However, GNSS signals are vulnerable to disruptions, degradation, loss and spoofing, which can compromise the reliability of positioning information. Our challenge was to explore how transportation systems could maintain positioning reliability when GNSS signals could no longer be trusted. ',
     tools: ['Sensor fusion', 'Inertial sensing', 'Python'],
     contribution: 'Our response was TRUST. We developed a sensor-fusion-based positioning integrity framework that integrates GNSS monitoring with inertial and heading information, alongside alternative movement estimation through dead reckoning. The system is designed to identify positioning inconsistencies, assess positioning reliability and alert operators when GNSS-derived positions become unreliable.',
-    status: 'Add status',
+    status: 'Complete and received Diploma of Winner Award',
     image: '/images/Trust dashboard.png',
     github: null, // e.g. 'https://github.com/dbengy/your-repo'
     placeholder: true,
