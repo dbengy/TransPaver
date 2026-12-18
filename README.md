@@ -133,3 +133,6 @@ newest first. Resize to about 1600 px wide and keep each file under 500 KB.
 **Optional `profile.js` fields:** `education`, `currentResearch`, `headerWords`, `headerIntro`, `heroImage`.
 
 `Hero.jsx` and `ProjectModal.jsx` are no longer used and can be deleted.
+
+**Several photos, one caption:** add `--1`, `--2`, `--3` before the extension, e.g.
+`2026-10-moscow-competition--1.jpg`, `2026-10-moscow-competition--2.jpg`. They show as one tile with a "2 photos" badge.

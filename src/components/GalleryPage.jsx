@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Camera, ZoomIn } from 'lucide-react'
+import { Camera, Images, ZoomIn } from 'lucide-react'
 import Lightbox from './Lightbox.jsx'
 import { getGallery } from '../lib/gallery.js'
 import { profile } from '../data/profile.js'
 
 export default function GalleryPage() {
-  const photos = useMemo(() => getGallery(), [])
-  const [open, setOpen] = useState(null) // index of the photo being viewed, or null
+  const groups = useMemo(() => getGallery(), [])
+  const [open, setOpen] = useState(null) // { g: group index, i: photo index } or null
 
   useEffect(() => {
     const previous = document.title
@@ -41,7 +41,7 @@ export default function GalleryPage() {
 
       <section className="bg-soft py-14 sm:py-20" aria-label="Photo gallery">
         <div className="container-page">
-          {photos.length === 0 ? (
+          {groups.length === 0 ? (
             <div className="mx-auto max-w-xl rounded-md border border-dashed border-line bg-surface p-10 text-center">
               <Camera className="mx-auto h-10 w-10 text-accent-strong" aria-hidden="true" />
               <h2 className="mt-4 text-xl font-bold text-navy">Photos coming soon</h2>
@@ -51,9 +51,12 @@ export default function GalleryPage() {
             </div>
           ) : (
             <ul className="columns-1 gap-5 sm:columns-2 lg:columns-3">
-              {photos.map((photo, i) => (
+              {groups.map((group, i) => {
+                const photo = group.photos[0]
+                const count = group.photos.length
+                return (
                 <motion.li
-                  key={photo.id}
+                  key={group.id}
                   className="mb-5 break-inside-avoid"
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -62,27 +65,34 @@ export default function GalleryPage() {
                 >
                   <button
                     type="button"
-                    onClick={() => setOpen(i)}
-                    aria-label={`View photo: ${photo.caption}`}
+                    onClick={() => setOpen({ g: i, i: 0 })}
+                    aria-label={count > 1 ? `View ${count} photos: ${group.caption}` : `View photo: ${group.caption}`}
                     className="group relative block w-full overflow-hidden rounded-md border border-line bg-surface shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift"
                   >
                     <img
                       src={photo.url}
-                      alt={photo.caption}
+                      alt={group.caption}
                       loading="lazy"
                       decoding="async"
                       className="block w-full transition-transform duration-500 group-hover:scale-[1.04]"
                     />
+                    {count > 1 && (
+                      <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-[#091A30]/85 px-2.5 py-1 text-xs font-bold text-white backdrop-blur">
+                        <Images className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                        {count} photos
+                      </span>
+                    )}
                     <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-[#091A30]/90 to-transparent p-4 pt-12 text-left opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                       <span>
-                        <span className="block text-sm font-bold text-white">{photo.caption}</span>
-                        {photo.date && <span className="block text-xs text-white/70">{photo.date}</span>}
+                        <span className="block text-sm font-bold text-white">{group.caption}</span>
+                        {group.date && <span className="block text-xs text-white/70">{group.date}</span>}
                       </span>
                       <ZoomIn className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
                     </span>
                   </button>
                 </motion.li>
-              ))}
+                )
+              })}
             </ul>
           )}
         </div>
@@ -90,7 +100,12 @@ export default function GalleryPage() {
 
       <AnimatePresence>
         {open !== null && (
-          <Lightbox photos={photos} index={open} onClose={() => setOpen(null)} onChange={setOpen} />
+          <Lightbox
+            photos={groups[open.g].photos}
+            index={open.i}
+            onClose={() => setOpen(null)}
+            onChange={(i) => setOpen({ g: open.g, i })}
+          />
         )}
       </AnimatePresence>
     </>
