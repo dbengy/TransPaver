@@ -41,7 +41,7 @@ export const profile = {
   cv: asset('cv/Benjamin-Dagbey-CV.pdf'),
 
   // --- Contact -------------------------------------------------------
-  email: 'bedagbey@gmai.com', 
+  email: 'bedagbey@gmail.com', 
   linkedin: 'https://www.linkedin.com/in/bdagbey', 
   github: 'https://github.com/dbengy',
 
