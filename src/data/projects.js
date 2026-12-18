@@ -58,7 +58,6 @@ export const projects = [
   status: 'Design Project',
   image: '/images/geometric_deaign .png',
   github: null,
-  placeholder: true,
 },
   {
     id: 'TRUST-Transport Resilient Unified Sensor Technology',
@@ -73,6 +72,5 @@ export const projects = [
     status: 'Complete and received Diploma of Winner Award',
     image: '/images/Award.jpeg',
     github: null, // e.g. 'https://github.com/dbengy/your-repo'
-    placeholder: true,
   },
 ]
