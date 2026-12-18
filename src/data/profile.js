@@ -14,8 +14,8 @@ export const profile = {
 
   headline: 'Civil Engineering researcher advancing sustainable pavement materials and transport systems',
 
-  role: 'MPhil Student, Transport Systems',
-  institution: 'The Transport Research and Education Centre Kumasi (TRECK),',
+  role: 'MPhil, Transport Systems',
+  institution: 'The Regional Transport Research and Education Centre Kumasi (TRECK),',
   location: 'KNUST, Ghana',
 
   // Short bio shown in the hero. Keep it factual: edit freely.
@@ -26,7 +26,7 @@ export const profile = {
   ],
 
   interests: [
-    'Pavement Engineering',
+    'Pavement Material Characterization and Modeling',
     'Transport Systems',
     'Sustainable Infrastructure',
  
