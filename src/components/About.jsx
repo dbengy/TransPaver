@@ -12,7 +12,7 @@ import { profile } from '../data/profile.js'
 const education = profile.education ?? [
   {
     title: 'MPhil, Transport Systems',
-    place: 'Transport Research and Education Centre (TREC), Kwame Nkrumah University of Science and Technology (KNUST)',
+    place: 'The Regional Transport Research and Education Centre (TRECK), Kwame Nkrumah University of Science and Technology (KNUST)',
     note: 'In progress',
   },
 ]
