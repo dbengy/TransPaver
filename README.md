@@ -112,3 +112,24 @@ GitHub Pages is static, so there is no server to send email. The form therefore 
 
 ## 6. Accessibility notes
 Skip-to-content link, keyboard-operable menu / filters / project dialog (Esc closes, focus is trapped and restored), visible focus rings, ARIA labels and live regions for form and filter feedback, and all animation respects the visitor's "reduce motion" setting.
+
+## Project pages and Gallery
+
+**Project pages.** Each card on the Projects section opens a full page at `#/project/<id>`.
+Optional fields in `src/data/projects.js`:
+
+- `date`: `'2026-03-12'` (shown as "12 Mar 2026") or any text you type.
+- `body`: an array of paragraphs. Start a string with `## ` for a heading or `- ` for a bullet.
+- `image`, `imageCaption`: main picture and its caption.
+- `images`: array of extra picture paths shown at the bottom of the page.
+- `github`: link shown as a button.
+
+If `body` is missing, the older `details` text is used, so existing entries keep working.
+
+**Gallery.** Put photos in `src/assets/gallery/` named `YYYY-MM-description.jpg`
+(e.g. `2026-03-asphalt-sample-preparation.jpg`). The caption and date come from the filename,
+newest first. Resize to about 1600 px wide and keep each file under 500 KB.
+
+**Optional `profile.js` fields:** `education`, `currentResearch`, `headerWords`, `headerIntro`, `heroImage`.
+
+`Hero.jsx` and `ProjectModal.jsx` are no longer used and can be deleted.

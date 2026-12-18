@@ -6,6 +6,7 @@ const LINKS = [
   { href: '#about', label: 'About Me' },
   { href: '#skills', label: 'Skills' },
   { href: '#projects', label: 'Projects' },
+  { href: '#/gallery', label: 'Gallery' },
   { href: '#contact', label: 'Contact' },
 ]
 

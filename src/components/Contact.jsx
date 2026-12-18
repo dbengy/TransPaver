@@ -108,7 +108,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="section-pad relative overflow-hidden bg-soft"
+      className="section-pad relative overflow-hidden bg-bg"
       aria-labelledby="contact-title"
     >
       <div className="container-page">

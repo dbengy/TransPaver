@@ -11,15 +11,24 @@ import BackToTop from './components/BackToTop.jsx'
 import Loader from './components/Loader.jsx'
 import Marquee from './components/Marquee.jsx'
 import ScrollProgress from './components/ScrollProgress.jsx'
+import ProjectPage from './components/ProjectPage.jsx'
+import GalleryPage from './components/GalleryPage.jsx'
 import { useTheme } from './hooks/useTheme.js'
 import { useActiveSection } from './hooks/useActiveSection.js'
+import { useRoute } from './hooks/useRoute.js'
 
-const SECTION_IDS = NAV_ITEMS.map((n) => n.id)
+// Nav items without their own page are sections of the home page
+const SECTION_IDS = NAV_ITEMS.filter((n) => !n.href).map((n) => n.id)
 
 export default function App() {
   const { theme, toggle } = useTheme()
-  const active = useActiveSection(SECTION_IDS)
+  const route = useRoute()
+  const isHome = route.name === 'home'
+  const activeSection = useActiveSection(SECTION_IDS, isHome)
   const [loading, setLoading] = useState(true)
+
+  // Which nav link to highlight
+  const active = isHome ? activeSection : route.name === 'gallery' ? 'gallery' : 'projects'
 
   // Short splash; instantly skipped for visitors who prefer reduced motion
   useEffect(() => {
@@ -27,6 +36,19 @@ export default function App() {
     const t = setTimeout(() => setLoading(false), reduce ? 0 : 900)
     return () => clearTimeout(t)
   }, [])
+
+  // When the page changes: inner pages start at the top; going back to the home
+  // page jumps to the requested section (e.g. "All projects" → #projects).
+  useEffect(() => {
+    if (route.name !== 'home') {
+      window.scrollTo(0, 0)
+      return
+    }
+    const id = window.location.hash.slice(1)
+    const el = id ? document.getElementById(id) : null
+    if (el) el.scrollIntoView()
+    else if (!id) window.scrollTo(0, 0)
+  }, [route.name, route.id])
 
   return (
     // reducedMotion="user" makes every Framer Motion animation respect the OS setting
@@ -41,15 +63,21 @@ export default function App() {
       </a>
 
       <ScrollProgress />
-      <Navbar active={active} theme={theme} onToggleTheme={toggle} />
+      <Navbar active={active} theme={theme} onToggleTheme={toggle} overHero={isHome} />
 
       <main id="main">
-        <Header />
-        <About />
-        <Marquee />
-        <Skills />
-        <Projects />
-        <Contact />
+        {isHome && (
+          <>
+            <Header />
+            <About />
+            <Marquee />
+            <Skills />
+            <Projects />
+            <Contact />
+          </>
+        )}
+        {route.name === 'project' && <ProjectPage id={route.id} />}
+        {route.name === 'gallery' && <GalleryPage />}
       </main>
 
       <Footer />

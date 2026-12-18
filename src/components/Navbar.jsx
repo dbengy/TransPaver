@@ -9,15 +9,17 @@ export const NAV_ITEMS = [
   { id: 'about', label: 'About Me' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
+  { id: 'gallery', label: 'Gallery', href: '#/gallery' }, // separate page
   { id: 'contact', label: 'Contact' },
 ]
 
 /** Sticky navigation with active-section highlight and a mobile menu. */
-export default function Navbar({ active, theme, onToggleTheme }) {
+export default function Navbar({ active, theme, onToggleTheme, overHero = true }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   // At the very top of the page the navbar floats over the dark header, so text turns white
-  const light = !scrolled && !open
+  // (only on the home page; inner pages have a white background from the start)
+  const light = overHero && !scrolled && !open
 
   // Add a hairline border + blur once the page has scrolled
   useEffect(() => {
@@ -43,7 +45,7 @@ export default function Navbar({ active, theme, onToggleTheme }) {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
-        scrolled || open
+        scrolled || open || !overHero
           ? 'border-b border-line bg-bg/95 backdrop-blur-md'
           : 'border-b border-transparent bg-transparent'
       }`}
@@ -71,7 +73,7 @@ export default function Navbar({ active, theme, onToggleTheme }) {
             return (
               <li key={item.id}>
                 <a
-                  href={`#${item.id}`}
+                  href={item.href ?? `#${item.id}`}
                   aria-current={isActive ? 'true' : undefined}
                   className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${
                     isActive
@@ -131,7 +133,7 @@ export default function Navbar({ active, theme, onToggleTheme }) {
                 return (
                   <li key={item.id}>
                     <a
-                      href={`#${item.id}`}
+                      href={item.href ?? `#${item.id}`}
                       onClick={() => setOpen(false)}
                       aria-current={isActive ? 'true' : undefined}
                       className={`flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium transition-colors ${

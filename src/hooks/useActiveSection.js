@@ -4,10 +4,11 @@ import { useEffect, useState } from 'react'
  * Returns the id of the section currently under the "reading line"
  * (a band near the top of the viewport), used to highlight the nav link.
  */
-export function useActiveSection(ids) {
+export function useActiveSection(ids, enabled = true) {
   const [active, setActive] = useState(ids[0])
 
   useEffect(() => {
+    if (!enabled) return undefined
     const elements = ids.map((id) => document.getElementById(id)).filter(Boolean)
     if (!elements.length) return undefined
 
@@ -37,7 +38,7 @@ export function useActiveSection(ids) {
       window.removeEventListener('scroll', onScroll)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ids.join('|')])
+  }, [ids.join('|'), enabled])
 
   return active
 }
