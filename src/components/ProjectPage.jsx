@@ -18,6 +18,31 @@ import { formatDate, publicUrl } from '../lib/format.js'
  *   ]
  * If `body` is not given, `details` is shown instead.
  */
+// Inline formatting inside a paragraph or bullet:
+//   [word to click](https://example.com)  → link      **bold words** → bold
+function Inline({ text }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)\s]+\)|\*\*[^*]+\*\*)/g)
+  return parts.map((part, i) => {
+    const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/)
+    if (link) {
+      const external = /^https?:/i.test(link[2])
+      return (
+        <a
+          key={i}
+          href={link[2]}
+          {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          className="font-semibold text-accent-strong underline decoration-accent/50 underline-offset-4 hover:decoration-accent"
+        >
+          {link[1]}
+        </a>
+      )
+    }
+    const bold = part.match(/^\*\*([^*]+)\*\*$/)
+    if (bold) return <strong key={i} className="font-bold text-navy">{bold[1]}</strong>
+    return part
+  })
+}
+
 function Body({ items }) {
   const blocks = []
   items.forEach((text) => {
@@ -40,12 +65,12 @@ function Body({ items }) {
             {b.items.map((li) => (
               <li key={li} className="flex gap-3">
                 <span className="mt-2.5 h-2 w-2 shrink-0 bg-accent" aria-hidden="true" />
-                {li}
+                <span><Inline text={li} /></span>
               </li>
             ))}
           </ul>
         ) : (
-          <p key={i}>{b.text}</p>
+          <p key={i}><Inline text={b.text} /></p>
         ),
       )}
     </div>
