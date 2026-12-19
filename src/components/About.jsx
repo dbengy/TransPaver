@@ -15,6 +15,11 @@ const education = profile.education ?? [
     place: 'Transport Research and Education Centre (TREC), Kwame Nkrumah University of Science and Technology (KNUST)',
     note: 'In progress',
   },
+  {
+    title: 'BSc. Civil Engineering',
+    place: 'Kwame Nkrumah University of Science and Technology (KNUST)',
+    note: '2020-2024',
+  },
 ]
 const currentResearch = profile.currentResearch ?? {
   title: 'MPhil thesis',
