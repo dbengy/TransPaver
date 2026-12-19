@@ -70,7 +70,7 @@ export default function Header() {
             variants={item}
             className="mt-7 font-display text-4xl font-semibold leading-[1.1] text-white [text-shadow:0_2px_30px_rgb(0_0_0/0.55)] sm:text-6xl lg:text-7xl"
           >
-            My work involves:
+            My research focuses on:
             <span className="mt-2 block min-h-[3.4em] text-accent sm:min-h-[2.3em] [&_.typewriter-cursor]:bg-accent">
               <TypeWriter words={words} wait={1800} />
             </span>
