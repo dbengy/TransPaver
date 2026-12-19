@@ -32,6 +32,11 @@ export const profile = {
  
   ],
 
+    // --- Header banner (typed words after "My work involves:") ---------
+  headerWords: ['Pavement Engineering', 'Transport Systems', 'Asphalt Materials Research'],
+  headerIntro:
+    'I specialise in pavement engineering, transport systems and asphalt materials research.',
+
   // --- Files (put them in /public, see README) ---------------------
   // Profile photo: save your picture as  public/images/profile.jpg
   // If the file is missing, a monogram is shown instead.
