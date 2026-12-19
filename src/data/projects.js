@@ -36,10 +36,10 @@ export const projects = [
     title: 'Heavy Metals in Bivalve Shell Ash and Cold Mix Asphalt',
     category: 'Pavement & Materials',
     summary:
-      'MPhil thesis characterising heavy metals in Ghanaian bivalve shell ash and assessing how readily they leach from cold mix asphalt mixtures.',
+      'MPhil thesis characterising Heavy Metals in Ghanaian Bivalve shell ash and their Leachability in cold mix asphalt mixtures.',
     details:
-      'This research examines whether bivalve shell ash, a locally available waste material, can be used responsibly in cold mix asphalt. It combines characterisation of the ash with leaching assessment of the resulting mixtures, so that material performance and environmental safety are considered together. Add methods, findings and publications here as they become available.',
-    tools: ['Shell ash', 'Cold mix asphalt', 'Heavy metals', 'Leaching'],
+      'This study investigates the potential of calcined Ghanaian bivalve shell ash as a sustainable mineral filler in cold mix asphalt, leveraging its calcium oxide (CaO)-rich composition and potential to enhance pavement mixture properties. X-ray Diffraction (XRD) will be employed to identify the mineralogical phases and characterise the ash, while Microwave Plasma–Atomic Emission Spectroscopy (MP-AES) will be used to quantify selected heavy metals and assess potential environmental risks. The study will further evaluate the engineering performance and leaching behaviour of cold mix asphalt incorporating the ash, establishing its suitability for sustainable pavement construction. Research methods, experimental findings and publications will be updated as the study progresses.',
+    tools: ['Shell ash', 'Cold mix asphalt', 'Heavy metals', 'MP-AES'],
     contribution: 'Principal researcher (MPhil thesis, TRECK, KNUST).',
     status: 'In progress',
     image: '/images/bivalve research.png',
