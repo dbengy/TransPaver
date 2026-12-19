@@ -33,7 +33,7 @@ export const profile = {
   ],
 
     // --- Header banner (typed words after "My work involves:") ---------
-  headerWords: ['Pavement Engineering', 'Machine Learning', 'Asphalt Materials Research'],
+  headerWords: ['Geometric Road Design', 'Machine Learning for Pavement Analysis', 'Asphalt Materials Research'],
   headerIntro:
     'I specialise in pavement engineering, transport systems and asphalt materials research.',
 
